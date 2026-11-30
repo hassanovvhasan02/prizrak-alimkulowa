@@ -1,1 +1,495 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>Prizrak.Alimkulowa — школьный маркетплейс</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10111b;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  background: #171827;
+  border-bottom: 1px solid #292b40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.logo span {
+  color: white;
+}
+
+.header-btn, .add-btn {
+  background: #8057ed;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: radial-gradient(circle at top, #302052, #10111b 70%);
+}
+
+.hero h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #a78bfa;
+}
+
+.hero p {
+  color: #b8b8c9;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: 100%;
+  max-width: 550px;
+  padding: 16px;
+  border: 1px solid #45415e;
+  background: #202033;
+  color: white;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.category {
+  padding: 11px 16px;
+  border: 1px solid #393950;
+  background: #1c1d2d;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.category.active,
+.category:hover {
+  background: #8057ed;
+  border-color: #8057ed;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: #1b1c2b;
+  border: 1px solid #303146;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  border-color: #8057ed;
+}
+
+.product-image {
+  height: 155px;
+  background: linear-gradient(135deg, #292143, #292c49);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  color: #aaaabd;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.price {
+  color: #b69aff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.empty {
+  color: #aaaabd;
+  text-align: center;
+  padding: 30px;
+  display: none;
+}
+
+.add-section {
+  margin-top: 45px;
+  padding: 30px;
+  background: #1b1c2b;
+  border: 1px solid #34344b;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.add-section p {
+  color: #aaaabd;
+  margin: 12px 0 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #85859b;
+  border-top: 1px solid #292b40;
+  margin-top: 40px;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 10;
+}
+
+.modal-content {
+  background: #202033;
+  padding: 25px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  border: 1px solid #45415e;
+  background: #151522;
+  color: white;
+  font-size: 15px;
+}
+
+.modal-content textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.modal-content button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.close-btn {
+  background: #39394d;
+  margin-top: 10px;
+}
+
+@media(max-width:500px) {
+  header {
+    padding: 15px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .hero {
+    padding: 45px 15px;
+  }
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .product-image {
+    height: 115px;
+    font-size: 48px;
+  }
+  .product-info {
+    padding: 12px;
+  }
+  .product-info h3 {
+    font-size: 15px;
+  }
+  .price {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Prizrak<span>.Alimkulowa</span></div>
+  <button class="header-btn" onclick="openModal()">+ Объявление</button>
+</header>
+
+<section class="hero">
+  <h1>Твой школьный <span>маркетплейс</span></h1>
+  <p>Покупай, продавай и находи интересные вещи!</p>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="🔍 Поиск товаров..."
+    oninput="renderProducts()"
+  >
+</section>
+
+<main>
+  <h2 class="section-title">Категории</h2>
+
+  <div class="categories">
+    <button class="category active" onclick="setCategory('Все',this)">Все</button>
+    <button class="category" onclick="setCategory('Учёба',this)">📚 Учёба</button>
+    <button class="category" onclick="setCategory('Техника',this)">💻 Техника</button>
+    <button class="category" onclick="setCategory('Спорт',this)">⚽ Спорт</button>
+    <button class="category" onclick="setCategory('Другое',this)">🎁 Другое</button>
+  </div>
+
+  <h2 class="section-title">Последние объявления</h2>
+
+  <div class="products" id="products"></div>
+  <div class="empty" id="empty">Ничего не найдено</div>
+
+  <section class="add-section">
+    <h2>Есть что продать?</h2>
+    <p>Размести своё объявление на Prizrak.Alimkulowa!</p>
+    <button class="add-btn" onclick="openModal()">Добавить объявление</button>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Prizrak.Alimkulowa</p>
+  <p style="margin-top:8px">Школьная торговая площадка</p>
+  <p style="margin-top:8px">Берегите свои личные данные. Встречи и сделки согласовывайте со взрослыми.</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>Новое объявление</h2>
+
+    <input id="title" placeholder="Название товара" maxlength="60">
+
+    <select id="category">
+      <option value="Учёба">📚 Учёба</option>
+      <option value="Техника">💻 Техника</option>
+      <option value="Спорт">⚽ Спорт</option>
+      <option value="Другое">🎁 Другое</option>
+    </select>
+
+    <input id="price" type="number" min="0" placeholder="Цена в тенге">
+
+    <textarea id="description" placeholder="Описание товара" maxlength="300"></textarea>
+
+    <button class="add-btn" onclick="addProduct()">Опубликовать</button>
+    <button class="header-btn close-btn" onclick="closeModal()">Отмена</button>
+  </div>
+</div>
+
+<script>
+let products = [
+  {
+    title: "Школьные учебники",
+    category: "Учёба",
+    price: 1500,
+    description: "Учебники в хорошем состоянии",
+    emoji: "📚"
+  },
+  {
+    title: "Наушники",
+    category: "Техника",
+    price: 3500,
+    description: "Наушники для повседневного использования",
+    emoji: "🎧"
+  },
+  {
+    title: "Футбольный мяч",
+    category: "Спорт",
+    price: 4000,
+    description: "Мяч для игры в футбол",
+    emoji: "⚽"
+  },
+  {
+    title: "Блокнот",
+    category: "Учёба",
+    price: 700,
+    description: "Новый блокнот",
+    emoji: "📓"
+  }
+];
+
+let currentCategory = "Все";
+
+function renderProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const container = document.getElementById("products");
+  const empty = document.getElementById("empty");
+
+  container.innerHTML = "";
+
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      product.title.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
+
+    const matchesCategory =
+      currentCategory === "Все" ||
+      product.category === currentCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  empty.style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const image = document.createElement("div");
+    image.className = "product-image";
+    image.textContent = product.emoji;
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = product.title;
+
+    const description = document.createElement("p");
+    description.textContent = product.description;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = Number(product.price).toLocaleString("ru-RU") + " ₸";
+
+    info.append(title, description, price);
+    card.append(image, info);
+    container.appendChild(card);
+  });
+}
+
+function setCategory(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderProducts();
+}
+
+function openModal() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function addProduct() {
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const price = Number(document.getElementById("price").value);
+  const description = document.getElementById("description").value.trim();
+
+  if (!title || !description || !Number.isFinite(price) || price < 0) {
+    alert("Заполни название, описание и корректную цену.");
+    return;
+  }
+
+  const emojis = {
+    "Учёба": "📚",
+    "Техника": "💻",
+    "Спорт": "⚽",
+    "Другое": "🎁"
+  };
+
+  products.unshift({
+    title,
+    category,
+    price,
+    description,
+    emoji: emojis[category]
+  });
+
+  document.getElementById("title").value = "";
+  document.getElementById("price").value = "";
+  document.getElementById("description").value = "";
+
+  closeModal();
+  renderProducts();
+
+  alert("Объявление добавлено!");
+}
+
+renderProducts();
+</script>
+
+</body>
+  </html>
+  
